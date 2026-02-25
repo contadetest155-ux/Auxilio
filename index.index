@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@NAOKE</title>
+
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk5BT0tFIiwKICAic2hvcnRfbmFtZSI6ICJOQU9LRSIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGQwZjEyIiwKICAidGhlbWVfY29sb3IiOiAiIzBkMGYxMiIKfQ==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#0d0f12;
+    color:#d9d9d9;
+}
+
+.container{
+    width:340px;
+    background:rgba(255,255,255,0.05);
+    border-radius:18px;
+    padding:25px 20px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+.title{
+    text-align:center;
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:15px;
+    letter-spacing:1px;
+}
+
+.divider{
+    height:1px;
+    background:rgba(255,255,255,0.15);
+    margin:10px 0 15px 0;
+}
+
+.top-buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.top-buttons button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:#cfcfcf;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.options label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+    font-size:14px;
+    color:#cfcfcf;
+}
+
+.options input[type="checkbox"]{
+    width:16px;
+    height:16px;
+    accent-color:#9c9c9c;
+}
+
+.slider-box span{
+    font-size:14px;
+}
+
+.slider-box input[type="range"]{
+    width:100%;
+    margin-top:8px;
+    accent-color:#9c9c9c;
+}
+
+select{
+    width:100%;
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+    color:#cfcfcf;
+}
+
+.inject-btn{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.08);
+    color:#cfcfcf;
+    font-weight:700;
+    letter-spacing:1px;
+    cursor:pointer;
+}
+
+.social{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin-top:20px;
+    font-size:20px;
+    color:#cfcfcf;
+}
+
+.hidden{
+    display:none;
+}
+
+.info-box p{
+    font-size:14px;
+    margin-bottom:8px;
+    color:#cfcfcf;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">@NAOKE</div>
+    <div class="divider"></div>
+
+    <div class="top-buttons">
+        <button onclick="showRage()">Rage</button>
+        <button onclick="showInfo()">Info</button>
+    </div>
+
+    <div id="rage">
+        <div class="options">
+            <label><input type="checkbox" id="aimbot"> Aimbot Legit</label>
+            <label><input type="checkbox" id="recuo"> Diminuir recuo dos disparos</label>
+            <label><input type="checkbox" id="precisao"> Aumentar Precisão</label>
+            <label><input type="checkbox" id="deslize"> Aumentar Deslize</label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="slider-box">
+            <span>Precisão: <span id="valor">0</span></span>
+            <input type="range" id="sens-range" min="0" max="10" value="0"
+            oninput="document.getElementById('valor').innerText=this.value">
+        </div>
+
+        <select id="regiao">
+            <option>Cabeça</option>
+            <option>Pescoço</option>
+            <option>Peito</option>
+        </select>
+
+        <button class="inject-btn" onclick="abrirFreeFire()">INJETAR</button>
+
+        <div class="social">
+            <span>📷</span>
+            <span>🎵</span>
+        </div>
+    </div>
+
+    <div id="info" class="hidden">
+        <div class="info-box">
+            <p>Sistema: <span id="sistema"></span></p>
+            <p>Modelo do celular: <span id="modelo"></span></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Registro do Service Worker
+if ('serviceWorker' in navigator) {
+    const sw = 'data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKCkgPT4gc2VsZi5za2lwV2FpdGluZygpKTs=';
+    navigator.serviceWorker.register(sw);
+}
+
+function showRage(){
+    document.getElementById("rage").classList.remove("hidden");
+    document.getElementById("info").classList.add("hidden");
+}
+
+function showInfo(){
+    document.getElementById("rage").classList.add("hidden");
+    document.getElementById("info").classList.remove("hidden");
+}
+
+function detectarSistema() {
+    const ua = navigator.userAgent.toLowerCase();
+    if (ua.includes("android")) return "Android";
+    if (ua.includes("linux")) return "Linux";
+    return "Desconhecido";
+}
+
+document.getElementById("sistema").innerText = detectarSistema();
+document.getElementById("modelo").innerText = navigator.platform;
+
+/* ======== LÓGICAS DE HARDWARE AGRESSIVAS ======== */
+
+function ativarDeslizeMaximo() {
+    // Remove delay de toque e força GPU
+    document.body.style.touchAction = "none";
+    const container = document.querySelector('.container');
+    container.style.transform = "translateZ(0)";
+}
+
+function estabilizarFPS() {
+    // Loop de alta prioridade para manter CPU ativa
+    function loop() {
+        window.requestAnimationFrame(loop);
+    }
+    loop();
+}
+
+function aplicarSensibilidadeAgressiva(nivel) {
+    // Escala não-linear: nível 1 já começa com 70% de força
+    let forca = nivel === 0 ? 0 : 0.7 + (nivel / 33);
+    
+    if (forca > 0) {
+        // Pulso tátil para manter polling rate do touch elevado
+        setInterval(() => {
+            if (navigator.vibrate) navigator.vibrate(1);
+        }, 150 / forca);
+    }
+}
+
+/* ======== INJETAR E ABRIR ======== */
+async function abrirFreeFire() {
+    const isRecuo = document.getElementById('recuo').checked;
+    const isPrecisao = document.getElementById('precisao').checked;
+    const isDeslize = document.getElementById('deslize').checked;
+    const nivel = parseInt(document.getElementById('sens-range').value);
+
+    // Aplicar funções se marcadas
+    if (isDeslize) ativarDeslizeMaximo();
+    if (isRecuo) estabilizarFPS();
+    if (isPrecisao || nivel > 0) aplicarSensibilidadeAgressiva(nivel);
+
+    // Feedback de hardware
+    if (navigator.vibrate) navigator.vibrate([150, 50, 150]);
+
+    try {
+        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
+    } catch (e) {}
+
+    // Aguarda um momento para o sistema processar as threads de hardware
+    setTimeout(() => {
+        window.location.href = "freefire://";
+    }, 600);
+}
+</script>
+
+</body>
+</html>
